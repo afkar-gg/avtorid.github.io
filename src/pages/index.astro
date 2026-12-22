@@ -9,6 +9,10 @@ const activities = [
     desc: "well? just chatting. anything."
   },
   {
+    name: "learning together",
+    desc: "stuck on something? ask, might someone know."
+  },
+  {
     name: "working together on some projects",
     desc: "like building this site for example."
   }
@@ -44,15 +48,16 @@ const memberinfos = {
 
 <Layout>
   <main class="[&>section]:w-360 [&>section]:max-w-full [&>section]:mx-auto **:transition-all **:duration-200">
+
     <!-- Hero -->
     <div class="min-h-[calc(100svh-3rem)] flex flex-col items-center justify-center bg-[url('https://dl.backgroundsarchive.net/pub/33/33356gd0pzp0tcn.jpg')] bg-center bg-cover bg-no-repeat">
       <div class="absolute inset-0 top-12 w-full h-[100svh-3rem] bg-background/60"></div>
       <header class="relative -top-12 w-full flex flex-col gap-4 items-center justify-center p-4">
         <h1 class="text-7xl sm:text-8xl md:text-9xl text-accent font-bold tracking-tight leading-16">AvtorID</h1>
-        <p class="text-md md:text-lg tracking-tight">Let's make a lovely community.</p>
-        <Button class="w-xs sm:w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
+        <p class="text-md md:text-lg tracking-tight p-6">Let's make a lovely community.</p>
       </header>
     </div>
+
     <!-- Member -->
     <section class="px-4 py-24 space-y-4">
       <div>
@@ -63,20 +68,25 @@ const memberinfos = {
         <MemberCards client:load members={members} memberinfos={memberinfos} />
       </div>
     </section>
+
     <!-- Activities -->
     <section class="px-4 py-24 space-y-4">
       <div>
         <h2 class="text-4xl text-accent font-bold tracking-tight">What are we doing?</h2>
-        <p>Here are some activity to get you interested.</p>
+        <p class="text-muted-foreground">Here are some activity to get you interested.</p>
       </div>
-      {activities.map(act => (
-      <section>
-        <h3 class="text-lg font-bold">{act.name}</h3>
-        <p>{act.desc}</p>
-      </section>
+      <div class="grid gap-4 md:grid-cols-3">
+        {activities.map((act, i) => (
+        <article class="bg-card border rounded-xl p-6 space-y-2 hover:border-foreground">
+          <span class="text-sm text-accent">0{i +1}</span>
+          <h3 class="text-lg font-bold">{act.name}</h3>
+          <p class="text-sm">{act.desc}</p>
+        </article>
       ))}
-      <p>to be honest we don't know what to do, and so we need you!</p>
+        <p class="p-6">to be honest we don't know what to do, and so we need you!</p>
+      </div>
     </section>
+
     <!-- End -->
     <section class="px-4 py-24 flex flex-col md:flex-row gap-4 items-center justify-around">
       <iframe class="w-xs sm:w-sm h-100 border rounded-md" src="https://discord.com/widget?id=1506172088224841878&theme=dark" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" />
