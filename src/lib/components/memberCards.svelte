@@ -10,7 +10,7 @@ let { members, memberinfos } = $props()
 {#each members as member, index}
   <Dialog.Root>
     <Dialog.Trigger>
-      <Card.Root class={`w-88 ${index % 2 == 0 ? 'rotate-1' : '-rotate-1'} hover:-translate-y-2 hover:rotate-0 border hover:border-foreground`}>
+      <Card.Root class={`w-88 ${index % 2 == 0 ? 'rotate-1' : '-rotate-1'} hover:-translate-y-2 hover:rotate-0 border hover:border-foreground hover:scale-[1.03]`}>
         <img src={member.image} alt="aaa" />
         <Card.Header class="text-start">
           <Card.Title>{member.name}</Card.Title>
@@ -20,7 +20,7 @@ let { members, memberinfos } = $props()
           </Card.Action>
         </Card.Header>
         <Card.Content>
-          <p class="break-all">{member.text}</p>
+          <p class="text-wrap">{member.text}</p>
         </Card.Content>
       </Card.Root>
     </Dialog.Trigger>

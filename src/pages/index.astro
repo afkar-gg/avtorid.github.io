@@ -34,6 +34,14 @@ const members = [
     title: "Procrastinator",
     text: "profesional unemployed 2026",
     image: "https://avatars.githubusercontent.com/u/280017003"
+  },
+  {
+    name: "Alfred",
+    id: "anotheroom",
+    desc: "Another Room",
+    title: "lArp tO tHe mAX",
+    text: "just doin what i like and acceptable to others",
+    image: "https://avatars.githubusercontent.com/u/234094128"
   }
 ]
 
@@ -59,7 +67,8 @@ const memberinfos = {
       <div class="absolute inset-0 top-12 w-full h-[100svh-3rem] bg-background/60"></div>
       <header class="relative -top-12 w-full flex flex-col gap-4 items-center justify-center p-4">
         <h1 class="text-7xl sm:text-8xl md:text-9xl text-accent font-bold tracking-tight leading-16">AvtorID</h1>
-        <p class="text-md md:text-lg tracking-tight p-6">Let's make a lovely community.</p>
+        <p class="text-md md:text-lg tracking-tight">Let's make a lovely community.</p>
+        <Button class="w-xs sm:w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
       </header>
     </div>
 
@@ -67,7 +76,7 @@ const memberinfos = {
     <section class="px-4 py-24 space-y-4">
       <div>
         <h2 class="text-4xl text-accent font-bold tracking-tight">Get to know</h2>
-        <p>The notable members.</p>
+        <p class="text-muted-foreground">The notable members.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <MemberCards client:load members={members} memberinfos={memberinfos} />
@@ -82,14 +91,14 @@ const memberinfos = {
       </div>
       <div class="grid gap-4 md:grid-cols-3">
         {activities.map((act, i) => (
-        <article class="bg-card border rounded-xl p-6 space-y-2 hover:border-foreground">
-          <span class="text-sm text-accent">0{i +1}</span>
-          <h3 class="text-lg font-bold">{act.name}</h3>
-          <p class="text-sm">{act.desc}</p>
-        </article>
-      ))}
-        <p class="p-6">to be honest we don't know what to do, and so we need you!</p>
+          <section class="bg-card border rounded-xl p-6 space-y-2 hover:border-foreground hover:scale-[1.03]">
+            <span class="text-sm text-accent">0{i +1}</span>
+            <h3 class="text-lg font-bold">{act.name}</h3>
+            <p class="text-sm">{act.desc}</p>
+          </section>
+        ))}
       </div>
+      <p class="p-6">to be honest we don't know what to do, and so we need you!</p>
     </section>
 
     <!-- End -->
