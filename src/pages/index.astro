@@ -1,8 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro"
 import Button from "$lib/components/ui/button/button.svelte"
-import * as Card from "$lib/components/ui/card/index.ts"
-import Badge from "$lib/components/ui/badge/badge.svelte"
+import MemberCards from "$lib/components/memberCards.svelte"
 
 const activities = [
   {
@@ -18,6 +17,7 @@ const activities = [
 const members = [
   {
     name: "Deni Susanto",
+    id: "avom",
     desc: "avoidofme",
     title: "wong unique",
     text: "absurd person, easy to miss.",
@@ -25,23 +25,32 @@ const members = [
   },
   {
     name: "osnvv",
+    id: "osnvv",
     desc: "NAP",
     title: "Procrastinator",
     text: "profesional unemployed 2026",
     image: "https://avatars.githubusercontent.com/u/280017003"
   }
 ]
+
+const memberinfos = {
+  avom: {
+    name: "Deni Susanto",
+    aka: ["avoidofme", "avtor", "synextro", "rhoderva", "lucozky", "myds"],
+    bio: "I am just a chill guy."
+  }
+}
 ---
 
 <Layout>
-  <main class="[&>section]:w-360 [&>section]:max-w-full [&>section]:mx-auto">
+  <main class="[&>section]:w-360 [&>section]:max-w-full [&>section]:mx-auto **:transition-all **:duration-200">
     <!-- Hero -->
     <div class="min-h-[calc(100svh-3rem)] flex flex-col items-center justify-center bg-[url('https://dl.backgroundsarchive.net/pub/33/33356gd0pzp0tcn.jpg')] bg-center bg-cover bg-no-repeat">
       <div class="absolute inset-0 top-12 w-full h-[100svh-3rem] bg-background/60"></div>
       <header class="relative -top-12 w-full flex flex-col gap-4 items-center justify-center p-4">
-        <h1 class="text-9xl text-accent font-bold tracking-tight leading-16">AvtorID</h1>
+        <h1 class="text-7xl sm:text-8xl md:text-9xl text-accent font-bold tracking-tight leading-16">AvtorID</h1>
         <p class="text-lg tracking-tight">Let's make a lovely community.</p>
-        <Button class="w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
+        <Button class="w-xs sm:w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
       </header>
     </div>
     <!-- Member -->
@@ -50,22 +59,8 @@ const members = [
         <h2 class="text-4xl text-accent font-bold tracking-tight">Get to know</h2>
         <p>The notable members.</p>
       </div>
-      <div class="flex flex-wrap itemc-center justify-center gap-4">
-        {members.map((member, index) => (
-        <Card.Root class={`w-88 ${index % 2 == 0 ? 'rotate-1' : '-rotate-1'}`}>
-          <img src={member.image} alt="aaa">
-          <Card.Header>
-            <Card.Title>{member.name}</Card.Title>
-            <Card.Description>{member.desc}</Card.Description>
-            <Card.Action>
-              <Badge>{member.title}</Badge>
-            </Card.Action>
-          </Card.Header>
-          <Card.Content>
-            <p class="break-all">{member.text}</p>
-          </Card.Content>
-        </Card.Root>
-        ))}
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <MemberCards client:load members={members} memberinfos={memberinfos} />
       </div>
     </section>
     <!-- Activities -->
@@ -83,11 +78,11 @@ const members = [
       <p>to be honest we don't know what to do, and so we need you!</p>
     </section>
     <!-- End -->
-    <section class="px-4 py-24 flex items-center justify-around">
-      <iframe class="w-sm h-100" src="https://discord.com/widget?id=1506172088224841878&theme=dark" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" />
+    <section class="px-4 py-24 flex flex-col md:flex-row gap-4 items-center justify-around">
+      <iframe class="w-xs sm:w-sm h-100 border rounded-md" src="https://discord.com/widget?id=1506172088224841878&theme=dark" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" />
       <div class="flex flex-col gap-4 items-center justify-center">
         <h2 class="text-4xl font-bold tracking-tight">Ready to join?</h2>
-        <Button class="w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
+        <Button class="w-xs sm:w-sm" href="https://discord.gg/7GCehbumej" size="lg">Join now</Button>
       </div>
     </section>
   </main>
